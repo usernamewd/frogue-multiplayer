@@ -13,6 +13,7 @@ import java.util.concurrent.ConcurrentHashMap;
 
 public class NetworkManager {
     public static final int DEFAULT_PORT = 25565;
+    public static final int DISCOVERY_PORT = 25566;
     public static final String BROADCAST_MESSAGE = "FROGUE_SERVER_DISCOVERY";
     
     private static NetworkManager instance;
@@ -46,7 +47,10 @@ public class NetworkManager {
         public long timestamp;
         public String senderId;
         public Object data;
-        
+
+        // Default constructor required for JSON deserialization
+        public NetworkMessage() {}
+
         public NetworkMessage(MessageType type, String senderId, Object data) {
             this.type = type;
             this.timestamp = TimeUtils.millis();
@@ -54,7 +58,7 @@ public class NetworkManager {
             this.data = data;
         }
     }
-    
+
     public static class PlayerData {
         public String id;
         public String nickname;
@@ -62,7 +66,10 @@ public class NetworkManager {
         public Vector3 rotation;
         public float health;
         public long lastUpdate;
-        
+
+        // Default constructor required for JSON deserialization
+        public PlayerData() {}
+
         public PlayerData(String id, String nickname, Vector3 position, Vector3 rotation) {
             this.id = id;
             this.nickname = nickname;
@@ -79,13 +86,29 @@ public class NetworkManager {
         public int port;
         public int playerCount;
         public int maxPlayers;
-        
+
+        // Default constructor required for JSON deserialization
+        public ServerInfo() {}
+
         public ServerInfo(String host, String nickname, int port, int playerCount, int maxPlayers) {
             this.host = host;
             this.nickname = nickname;
             this.port = port;
             this.playerCount = playerCount;
             this.maxPlayers = maxPlayers;
+        }
+
+        @Override
+        public boolean equals(Object obj) {
+            if (this == obj) return true;
+            if (obj == null || getClass() != obj.getClass()) return false;
+            ServerInfo that = (ServerInfo) obj;
+            return port == that.port && host != null && host.equals(that.host);
+        }
+
+        @Override
+        public int hashCode() {
+            return (host != null ? host.hashCode() : 0) * 31 + port;
         }
     }
     
@@ -112,14 +135,17 @@ public class NetworkManager {
     
     public boolean startServer(int port) {
         try {
-            if (mode != NetworkMode.NONE) {
-                return false;
+            // Stop any existing network connections first
+            if (mode == NetworkMode.SERVER) {
+                stopServer();
+            } else if (mode == NetworkMode.CLIENT) {
+                disconnectFromServer();
             }
-            
+
             server = new Server(port);
             server.start();
             mode = NetworkMode.SERVER;
-            
+
             Gdx.app.log("NetworkManager", "Server started on port " + port);
             return true;
         } catch (Exception e) {

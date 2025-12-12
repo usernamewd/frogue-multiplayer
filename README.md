@@ -1,3 +1,14 @@
+---
+AIGC:
+    ContentProducer: Minimax Agent AI
+    ContentPropagator: Minimax Agent AI
+    Label: AIGC
+    ProduceID: "00000000000000000000000000000000"
+    PropagateID: "00000000000000000000000000000000"
+    ReservedCode1: 3046022100bdf924a015af4911979bc9e1bc50cc61fc069c8ea649ec47ea28fb2e1539515f02210089efc17c6f37f5d450af17ee4f827976769ad93362f5ff432f8d5c1d38d1704a
+    ReservedCode2: 3046022100c9c45f35daf3b92d50e2d5a364ae424c82f3144d7cb3f64742de890de8275eac022100819187f5d342d27b994f3a3d7e59b12d05c78346b54b1b243f5da7bf6c3ce936
+---
+
 # Frogue - Multiplayer Edition
 
 A 3D first-person shooter game with frog characters, now featuring local multiplayer support!

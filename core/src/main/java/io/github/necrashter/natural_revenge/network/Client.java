@@ -148,32 +148,37 @@ public class Client {
     
     public static List<NetworkManager.ServerInfo> discoverServers() {
         List<NetworkManager.ServerInfo> servers = new ArrayList<>();
-        
+
         try {
             DatagramSocket socket = new DatagramSocket();
             socket.setBroadcast(true);
-            
+
             byte[] message = NetworkManager.BROADCAST_MESSAGE.getBytes();
-            
-            // Try to broadcast to local network
-            DatagramPacket packet = new DatagramPacket(message, message.length, InetAddress.getByName("255.255.255.255"), NetworkManager.DEFAULT_PORT);
+
+            // Send broadcast to the discovery port (different from game port)
+            DatagramPacket packet = new DatagramPacket(message, message.length,
+                InetAddress.getByName("255.255.255.255"), NetworkManager.DISCOVERY_PORT);
             socket.send(packet);
-            
+
+            Gdx.app.log("Client", "Sent discovery broadcast to port " + NetworkManager.DISCOVERY_PORT);
+
             socket.setSoTimeout(3000); // 3 second timeout
-            
+
             // Listen for responses
             byte[] buffer = new byte[1024];
             long startTime = System.currentTimeMillis();
-            
+
             while (System.currentTimeMillis() - startTime < 3000) {
                 try {
                     DatagramPacket response = new DatagramPacket(buffer, buffer.length);
                     socket.receive(response);
-                    
+
                     String responseData = new String(response.getData(), 0, response.getLength());
+                    Gdx.app.log("Client", "Received discovery response: " + responseData);
+
                     Json json = new Json();
                     NetworkManager.ServerInfo serverInfo = json.fromJson(NetworkManager.ServerInfo.class, responseData);
-                    
+
                     if (serverInfo != null && !servers.contains(serverInfo)) {
                         servers.add(serverInfo);
                     }
@@ -181,13 +186,14 @@ public class Client {
                     break; // No more responses
                 }
             }
-            
+
             socket.close();
-            
+
         } catch (Exception e) {
             Gdx.app.error("Client", "Server discovery failed", e);
         }
-        
+
+        Gdx.app.log("Client", "Discovery complete. Found " + servers.size() + " server(s)");
         return servers;
     }
 }

@@ -152,16 +152,22 @@ public class MultiplayerDialog extends Dialog {
             if (nickname.isEmpty()) {
                 nickname = "Player" + (int)(Math.random() * 1000);
             }
-            
+
             NetworkManager networkManager = NetworkManager.getInstance();
             networkManager.initialize(nickname);
-            
+
+            statusLabel.setText("Starting server...");
+
             if (networkManager.startServer(NetworkManager.DEFAULT_PORT)) {
+                Gdx.app.log("MultiplayerDialog", "Server started successfully on port " + NetworkManager.DEFAULT_PORT);
                 hide();
                 // Transition to multiplayer game screen
                 if (game != null) {
                     game.setScreen(new io.github.necrashter.natural_revenge.MultiplayerGameScreen(game, true));
                 }
+            } else {
+                statusLabel.setText("Failed to start server. Port may be in use.");
+                Gdx.app.error("MultiplayerDialog", "Failed to start server");
             }
         }
     }
