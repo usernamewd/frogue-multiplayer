@@ -4,6 +4,7 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Net;
 import com.badlogic.gdx.utils.Json;
 import io.github.necrashter.natural_revenge.network.NetworkManager.NetworkMessage;
+import io.github.necrashter.natural_revenge.network.NetworkManager.PlayerData;
 
 import java.io.IOException;
 import java.net.*;
@@ -170,6 +171,7 @@ public class Client {
                     socket.receive(response);
                     
                     String responseData = new String(response.getData(), 0, response.getLength());
+                    Json json = new Json();
                     NetworkManager.ServerInfo serverInfo = json.fromJson(NetworkManager.ServerInfo.class, responseData);
                     
                     if (serverInfo != null && !servers.contains(serverInfo)) {

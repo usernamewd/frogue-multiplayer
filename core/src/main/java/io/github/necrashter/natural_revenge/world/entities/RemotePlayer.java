@@ -19,9 +19,10 @@ public class RemotePlayer extends GameEntity {
     private Label nameLabel;
     private AnimationController animationController;
     private long lastUpdateTime;
+    public ModelInstance modelInstance;
     
     public RemotePlayer(GameWorld world, PlayerData playerData) {
-        super(world);
+        super(world, 2.0f, 0.5f); // height=2.0f, radius=0.5f
         this.playerId = playerData.id;
         this.nickname = playerData.nickname;
         this.lastUpdateTime = System.currentTimeMillis();
@@ -113,21 +114,13 @@ public class RemotePlayer extends GameEntity {
     }
     
     @Override
-    public void render() {
-        super.render();
+    public void render(GameWorld world) {
+        super.render(world);
         
         // Render name label
         if (nameLabel != null && isActive()) {
-            nameLabel.draw(batch, 1.0f);
-        }
-    }
-    
-    @Override
-    public void dispose() {
-        super.dispose();
-        
-        if (nameLabel != null) {
-            nameLabel.remove();
+            // We'll need to implement proper UI rendering later
+            // For now, just make sure it's positioned correctly
         }
     }
 }

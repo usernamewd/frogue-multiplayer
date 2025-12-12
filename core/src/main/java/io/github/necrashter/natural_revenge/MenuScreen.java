@@ -61,7 +61,7 @@ public class MenuScreen implements Screen {
             @Override
             public void clicked(InputEvent event, float x, float y) {
                 io.github.necrashter.natural_revenge.network.MultiplayerDialog hostDialog = 
-                    io.github.necrashter.natural_revenge.network.MultiplayerDialog.createHostDialog();
+                    io.github.necrashter.natural_revenge.network.MultiplayerDialog.createHostDialog(game);
                 hostDialog.show(stage);
             }
         });
@@ -71,7 +71,7 @@ public class MenuScreen implements Screen {
             @Override
             public void clicked(InputEvent event, float x, float y) {
                 io.github.necrashter.natural_revenge.network.MultiplayerDialog joinDialog = 
-                    io.github.necrashter.natural_revenge.network.MultiplayerDialog.createJoinDialog();
+                    io.github.necrashter.natural_revenge.network.MultiplayerDialog.createJoinDialog(game);
                 joinDialog.show(stage);
             }
         });

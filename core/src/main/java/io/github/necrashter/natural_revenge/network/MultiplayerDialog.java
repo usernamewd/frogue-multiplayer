@@ -1,5 +1,6 @@
 package io.github.necrashter.natural_revenge.network;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.scenes.scene2d.InputEvent;
 import com.badlogic.gdx.scenes.scene2d.Stage;
 import com.badlogic.gdx.scenes.scene2d.ui.*;
@@ -14,9 +15,11 @@ public class MultiplayerDialog extends Dialog {
     private Table serverListTable;
     private Label statusLabel;
     private Button refreshButton;
+    private Main game;
     
-    public MultiplayerDialog(String title, Skin skin) {
+    public MultiplayerDialog(String title, Skin skin, Main game) {
         super(title, skin);
+        this.game = game;
         initializeUI();
     }
     
@@ -73,7 +76,6 @@ public class MultiplayerDialog extends Dialog {
             List<NetworkManager.ServerInfo> servers = Client.discoverServers();
             
             // Update UI on main thread
-            Main game = Main.instance;
             if (game != null) {
                 Gdx.app.postRunnable(() -> {
                     updateServerList(servers);
@@ -134,8 +136,8 @@ public class MultiplayerDialog extends Dialog {
         if (networkManager.connectToServer(server)) {
             hide();
             // Transition to multiplayer game screen
-            if (Main.instance != null) {
-                Main.instance.setScreen(new io.github.necrashter.natural_revenge.MultiplayerGameScreen(Main.instance, true));
+            if (game != null) {
+                game.setScreen(new io.github.necrashter.natural_revenge.MultiplayerGameScreen(game, true));
             }
         } else {
             statusLabel.setText("Failed to connect to server");
@@ -157,15 +159,15 @@ public class MultiplayerDialog extends Dialog {
             if (networkManager.startServer(NetworkManager.DEFAULT_PORT)) {
                 hide();
                 // Transition to multiplayer game screen
-                if (Main.instance != null) {
-                    Main.instance.setScreen(new io.github.necrashter.natural_revenge.MultiplayerGameScreen(Main.instance, true));
+                if (game != null) {
+                    game.setScreen(new io.github.necrashter.natural_revenge.MultiplayerGameScreen(game, true));
                 }
             }
         }
     }
     
-    public static MultiplayerDialog createHostDialog() {
-        MultiplayerDialog dialog = new MultiplayerDialog("Host Multiplayer Game", Main.skin);
+    public static MultiplayerDialog createHostDialog(Main game) {
+        MultiplayerDialog dialog = new MultiplayerDialog("Host Multiplayer Game", Main.skin, game);
         dialog.getButtonTable().clear();
         
         TextButton hostButton = new TextButton("Host Server", Main.skin);
@@ -190,8 +192,8 @@ public class MultiplayerDialog extends Dialog {
         return dialog;
     }
     
-    public static MultiplayerDialog createJoinDialog() {
-        MultiplayerDialog dialog = new MultiplayerDialog("Join Multiplayer Game", Main.skin);
+    public static MultiplayerDialog createJoinDialog(Main game) {
+        MultiplayerDialog dialog = new MultiplayerDialog("Join Multiplayer Game", Main.skin, game);
         dialog.getButtonTable().clear();
         
         TextButton joinButton = new TextButton("Join Selected", Main.skin);

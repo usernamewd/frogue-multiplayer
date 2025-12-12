@@ -28,9 +28,9 @@ public class MultiplayerGameScreen implements Screen {
     public final GameWorld world;
     private final GameWorldRenderer worldRenderer;
     private final Stage stage;
-    private final Label playerListLabel;
-    private final Label connectionStatusLabel;
-    private final TextButton disconnectButton;
+    private Label playerListLabel;
+    private Label connectionStatusLabel;
+    private TextButton disconnectButton;
     private NetworkManager networkManager;
     private long lastUpdateTime;
     
