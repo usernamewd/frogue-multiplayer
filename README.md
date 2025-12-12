@@ -1,62 +1,111 @@
-# Frogue
+# Frogue - Multiplayer Edition
 
-An open-source FPS game made for [libGDX Jam 33](https://itch.io/jam/libgdx-jam-33/entries).
+A 3D first-person shooter game with frog characters, now featuring local multiplayer support!
 
-Play the game [here on itch.io](https://necrashter.itch.io/frogue).
+## 🎮 Multiplayer Features
 
-## Platforms
+### Local Network Multiplayer
+- **Host Server**: Create your own game server for other players to join
+- **Connect to Server**: Browse and join existing servers on your local network
+- **Server Discovery**: Automatic scanning for available servers in your network
+- **Player Nicknames**: Each player can set their own nickname
+- **Real-time Synchronization**: Player positions, rotations, and actions are synchronized
 
-- `core`: Main module with the application logic shared by all platforms.
-- `lwjgl3`: Primary desktop platform using LWJGL3; was called 'desktop' in older docs.
-- `android`: Android mobile platform. Needs Android SDK.
-- `html`: Web platform using GWT and WebGL. Supports only Java projects.
+### How to Play Multiplayer
 
-## Gradle
+#### Hosting a Game:
+1. Start the game
+2. Click **"Host Server"** on the main menu
+3. Enter your nickname
+4. Click **"Host Server"** to start hosting
+5. Wait for other players to connect
 
-This project uses [Gradle](https://gradle.org/) to manage dependencies.
-The Gradle wrapper was included, so you can run Gradle tasks using `gradlew.bat` or `./gradlew` commands.
-Useful Gradle tasks and flags:
+#### Joining a Game:
+1. Start the game
+2. Click **"Connect to Server"** on the main menu
+3. Enter your nickname
+4. Click **"Refresh"** to scan for available servers
+5. Select a server from the list and click **"Connect"**
 
-- `--continue`: when using this flag, errors will not stop the tasks from running.
-- `--daemon`: thanks to this flag, Gradle daemon will be used to run chosen tasks.
-- `--offline`: when using this flag, cached dependency archives will be used.
-- `--refresh-dependencies`: this flag forces validation of all dependencies. Useful for snapshot versions.
-- `android:lint`: performs Android project validation.
-- `build`: builds sources and archives of every project.
-- `cleanEclipse`: removes Eclipse project data.
-- `cleanIdea`: removes IntelliJ project data.
-- `clean`: removes `build` folders, which store compiled classes and built archives.
-- `eclipse`: generates Eclipse project data.
-- `html:dist`: compiles GWT sources. The compiled application can be found at `html/build/dist`: you can use any HTTP server to deploy it.
-- `html:superDev`: compiles GWT sources and runs the application in SuperDev mode. It will be available at [localhost:8080/html](http://localhost:8080/html). Use only during development.
-- `idea`: generates IntelliJ project data.
-- `lwjgl3:jar`: builds application's runnable jar, which can be found at `lwjgl3/build/libs`.
-- `lwjgl3:run`: starts the application.
-- `test`: runs unit tests (if any).
+### Game Features
+- **Nickname Display**: See other players' names above their characters
+- **Real-time Updates**: Player movements and actions are synchronized in real-time
+- **Local Network Only**: Servers are only discoverable on your local network
+- **Up to 8 Players**: Support for multiple players in the same game session
 
-Note that most tasks that are not specific to a single project can be run with `name:` prefix, where the `name` should be replaced with the ID of a specific project.
-For example, `core:clean` removes `build` folder only from the `core` project.
+## 🛠️ Technical Details
 
-# License
+### Network Architecture
+- **Server-Client Model**: One player hosts, others connect as clients
+- **UDP Broadcasting**: Automatic server discovery using network broadcasts
+- **Real-time Communication**: Continuous player state synchronization
+- **Lightweight Protocol**: Minimal network overhead for smooth gameplay
 
-The code is released under the MIT license.
+### Network Components
+- `NetworkManager`: Central networking coordinator
+- `Server`: Handles hosting and client connections
+- `Client`: Manages connection to host server
+- `RemotePlayer`: Represents other players in the game world
+- `MultiplayerDialog`: UI for hosting and joining games
 
-2D assets:
-- UI Theme by [***Raymond "Raeleus" Buckley***](https://ray3k.wordpress.com/software/skin-composer-for-libgdx/) with modifications.
+## 🎯 Game Controls
 
-3D models:
-- https://opengameart.org/content/spruce-deforestation-models
-- https://opengameart.org/content/frog-guy
-- https://opengameart.org/content/low-poly-m4a1
-- Any other models are by me for this project.
-- AI-assisted texture painting
+### Standard FPS Controls
+- **WASD**: Movement
+- **Mouse**: Look around
+- **Left Click**: Shoot
+- **R**: Reload
+- **Q/E**: Switch weapons
+- **1-6**: Direct weapon selection
+- **Space**: Jump
 
-Sound effects:
-- [Zombie sound](https://freesound.org/people/ohheyvoid/sounds/540818/)
-- [Frog sounds](https://freesound.org/people/OneTwo_BER/sounds/474193/)
-- ["Pew" sound](https://freesound.org/people/0ne_one111yt/sounds/478215/)
-- ["Reloading" sound](https://freesound.org/people/TyrantTim/sounds/800861/)
-- Other CC0 sounds from freesound.org
+### Multiplayer Specific
+- **Player Names**: Automatically displayed above other players
+- **Connection Status**: Shown in top-right corner
+- **Player List**: Current players shown in top-left corner
+- **Disconnect**: Return to main menu anytime
 
-Music:
-- Made by me, licensed under CC-BY-NC-SA 4.0.
+## 🚀 Development
+
+### Building
+The project includes automatic Android APK builds via GitHub Actions:
+- Push to main branch triggers automatic build
+- Both debug and release APKs are generated
+- Artifacts are available in GitHub Actions tab
+
+### Network Port
+- **Default Port**: 25565
+- Make sure this port is open on your firewall for hosting
+
+## 📱 Platforms
+
+- **Desktop**: Full multiplayer support
+- **Android**: Multiplayer supported (same local network)
+- **Web**: Multiplayer support (limited by browser network restrictions)
+
+## 🎨 Credits
+
+### Original Game
+- **Developed for**: libGDX Jam 33
+- **Original Authors**: İlker Işık, Ömer Işık
+
+### Multiplayer Implementation
+- **Network Architecture**: Custom server-client implementation
+- **Real-time Synchronization**: Custom networking layer
+- **UI Integration**: Seamless multiplayer menu integration
+
+### Assets
+- **3D Models**: Various frog and weapon models from OpenGameArt
+- **Sound Effects**: Creative Commons licensed audio
+- **Music**: Original compositions (CC-BY-NC-SA 4.0)
+
+## 📄 License
+
+- **Code**: MIT License
+- **2D Assets**: Various licenses (see original credits)
+- **3D Models**: OpenGameArt and custom models
+- **Music**: CC-BY-NC-SA 4.0
+
+---
+
+**Enjoy multiplayer Frogue!** 🐸🎮
