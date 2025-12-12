@@ -16,6 +16,7 @@ import io.github.necrashter.natural_revenge.world.GameWorld;
 import io.github.necrashter.natural_revenge.world.GameWorldRenderer;
 import io.github.necrashter.natural_revenge.world.LowResWorldRenderer;
 import io.github.necrashter.natural_revenge.world.levels.LevelMenuBg;
+import io.github.necrashter.natural_revenge.network.MultiplayerDialog;
 
 public class MenuScreen implements Screen {
     final Main game;
@@ -54,6 +55,26 @@ public class MenuScreen implements Screen {
             }
         });
 
+        // Multiplayer buttons
+        final TextButton hostServerButton = new TextButton("Host Server", Main.skin);
+        hostServerButton.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                io.github.necrashter.natural_revenge.network.MultiplayerDialog hostDialog = 
+                    io.github.necrashter.natural_revenge.network.MultiplayerDialog.createHostDialog();
+                hostDialog.show(stage);
+            }
+        });
+
+        final TextButton connectServerButton = new TextButton("Connect to Server", Main.skin);
+        connectServerButton.addListener(new ClickListener() {
+            @Override
+            public void clicked(InputEvent event, float x, float y) {
+                io.github.necrashter.natural_revenge.network.MultiplayerDialog joinDialog = 
+                    io.github.necrashter.natural_revenge.network.MultiplayerDialog.createJoinDialog();
+                joinDialog.show(stage);
+            }
+        });
 
         TextButton exit=new TextButton("Exit", Main.skin);
         exit.addListener(new ClickListener(){
@@ -76,7 +97,11 @@ public class MenuScreen implements Screen {
         table.add(levelSelect);
         table.row().padTop(10);
         table.add(optionsButton);
+        table.row().padTop(15);
+        table.add(hostServerButton);
         table.row().padTop(10);
+        table.add(connectServerButton);
+        table.row().padTop(15);
         table.add(exit);
 
         stage.addActor(table);
